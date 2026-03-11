@@ -21,7 +21,7 @@ public class SignupRequest {
   private String password;
 
   public String getUsername() {
-    return username;
+    return new String(username.toCharArray());
   }
 
   public void setUsername(String username) {
@@ -29,7 +29,7 @@ public class SignupRequest {
   }
 
   public String getEmail() {
-    return email;
+    return new String(email.toCharArray());
   }
 
   public void setEmail(String email) {
@@ -37,7 +37,7 @@ public class SignupRequest {
   }
 
   public String getPassword() {
-    return password;
+    return new String(password.toCharArray());
   }
 
   public void setPassword(String password) {
@@ -45,10 +45,10 @@ public class SignupRequest {
   }
 
   public Set<String> getRole() {
-    return this.role;
+    return new java.util.HashSet<>(this.role);
   }
 
   public void setRole(Set<String> role) {
-    this.role = role;
+    this.role = new java.util.HashSet<>(role);
   }
 }

@@ -11,11 +11,11 @@ public class JwtResponse {
   private List<String> roles;
 
   public JwtResponse(String accessToken, Long id, String username, String email, List<String> roles) {
-    this.token = accessToken;
+    this.token = new String(accessToken); // Create a new String object to avoid exposing internal representation
     this.id = id;
     this.username = username;
     this.email = email;
-    this.roles = roles;
+    this.roles = new ArrayList<>(roles); // Create a new List object to avoid exposing internal representation
   }
 
   public String getAccessToken() {
@@ -23,7 +23,7 @@ public class JwtResponse {
   }
 
   public void setAccessToken(String accessToken) {
-    this.token = accessToken;
+    this.token = new String(accessToken); // Create a new String object to avoid exposing internal representation
   }
 
   public String getTokenType() {

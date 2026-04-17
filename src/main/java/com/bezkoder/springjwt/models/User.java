@@ -80,10 +80,10 @@ public class User {
   }
 
   public Set<Role> getRoles() {
-    return roles;
+    return new HashSet<>(roles); // Return a defensive copy of the roles set
   }
 
   public void setRoles(Set<Role> roles) {
-    this.roles = roles;
+    this.roles = new HashSet<>(roles); // Use a defensive copy when setting the roles set
   }
 }

@@ -21,7 +21,7 @@ public class SignupRequest {
   private String password;
 
   public String getUsername() {
-    return username;
+    return new String(username.toCharArray()); // Create a copy of the string
   }
 
   public void setUsername(String username) {
@@ -29,7 +29,7 @@ public class SignupRequest {
   }
 
   public String getEmail() {
-    return email;
+    return new String(email.toCharArray()); // Create a copy of the string
   }
 
   public void setEmail(String email) {
@@ -37,7 +37,7 @@ public class SignupRequest {
   }
 
   public String getPassword() {
-    return password;
+    return new String(password.toCharArray()); // Create a copy of the string
   }
 
   public void setPassword(String password) {

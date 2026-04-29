@@ -80,7 +80,7 @@ public class User {
   }
 
   public Set<Role> getRoles() {
-    return roles;
+    return new HashSet<>(roles); // Return a copy of the set to avoid exposing internal representation
   }
 
   public void setRoles(Set<Role> roles) {

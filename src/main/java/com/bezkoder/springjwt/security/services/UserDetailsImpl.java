@@ -1,6 +1,8 @@
 package com.bezkoder.springjwt.security.services;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -32,7 +34,7 @@ public class UserDetailsImpl implements UserDetails {
     this.username = username;
     this.email = email;
     this.password = password;
-    this.authorities = authorities;
+    this.authorities = authorities != null ? new ArrayList<>(authorities) : new ArrayList<>();
   }
 
   public static UserDetailsImpl build(User user) {
@@ -50,7 +52,7 @@ public class UserDetailsImpl implements UserDetails {
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
-    return authorities;
+    return Collections.unmodifiableCollection(authorities);
   }
 
   public Long getId() {
@@ -99,5 +101,10 @@ public class UserDetailsImpl implements UserDetails {
       return false;
     UserDetailsImpl user = (UserDetailsImpl) o;
     return Objects.equals(id, user.id);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(id);
   }
 }

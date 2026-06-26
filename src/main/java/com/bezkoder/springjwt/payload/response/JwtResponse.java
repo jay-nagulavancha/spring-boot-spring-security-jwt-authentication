@@ -1,5 +1,7 @@
 package com.bezkoder.springjwt.payload.response;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class JwtResponse {
@@ -15,7 +17,7 @@ public class JwtResponse {
     this.id = id;
     this.username = username;
     this.email = email;
-    this.roles = roles;
+    this.roles = roles != null ? new ArrayList<>(roles) : null;
   }
 
   public String getAccessToken() {
@@ -59,6 +61,6 @@ public class JwtResponse {
   }
 
   public List<String> getRoles() {
-    return roles;
+    return roles != null ? Collections.unmodifiableList(roles) : null;
   }
 }

@@ -1,5 +1,6 @@
 package com.bezkoder.springjwt.payload.request;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.validation.constraints.*;
@@ -45,10 +46,10 @@ public class SignupRequest {
   }
 
   public Set<String> getRole() {
-    return this.role;
+    return this.role != null ? new HashSet<>(this.role) : null;
   }
 
   public void setRole(Set<String> role) {
-    this.role = role;
+    this.role = role != null ? new HashSet<>(role) : null;
   }
 }
